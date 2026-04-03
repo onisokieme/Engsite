@@ -1,0 +1,76 @@
+import React from "react";
+
+export default function Projects() {
+  const projects = [
+    {
+      title: "IMAGINING SUSTAINABLE MOBILITY",
+      image:
+        "https://images.unsplash.com/photo-1581091215361-7b59815a3f84?w=1600",
+    },
+    {
+      title: "ACCELERATE THE ENERGY TRANSITION",
+      image:
+        "https://images.unsplash.com/photo-1503264116251-35a269479413?w=1600",
+    },
+  ];
+
+  return (
+    <section className="w-full bg-[#e5f0f9] min-h-screen">
+      {/* Header Section */}
+      <div className="max-w-[1140px] mx-auto flex flex-col md:flex-row justify-between items-center px-6 md:px-0 py-[4.5rem]">
+        {/* Left side title */}
+        <h2 className="text-[2.75rem] leading-tight font-light uppercase text-[#1f497d] tracking-wide w-full md:w-1/2">
+          Our missions
+        </h2>
+
+        {/* Right side text + button */}
+        <div className="mt-8 md:mt-0 md:w-1/2 text-[#2c3e50] text-base leading-relaxed">
+          <p>
+            With our 294,000 employees, spread across more than 120 countries, we
+            actively contribute to the transformation of citizens' living
+            environment, infrastructure and mobility.
+          </p>
+          <button
+            className="mt-8 px-6 py-2 border border-[#1f497d] text-[#1f497d] font-light uppercase tracking-wide hover:bg-[#1f497d] hover:text-white transition rounded-sm"
+            aria-label="Our missions"
+          >
+            Our missions
+          </button>
+        </div>
+      </div>
+
+      {/* Split Panels */}
+      <div className="h-screen flex flex-col md:flex-row">
+        {projects.map((project, idx) => (
+          <div
+            key={idx}
+            className="group relative flex-1 cursor-pointer transition-all duration-500 hover:flex-[1.5]"
+          >
+            {/* Background */}
+            <div
+              className="absolute inset-0 bg-cover bg-center"
+              style={{ backgroundImage: `url(${project.image})` }}
+            ></div>
+
+            {/* Overlay */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+
+            {/* Content */}
+            <div className="relative z-10 h-full flex flex-col justify-end p-8 md:p-12 text-white">
+              <h2 className="text-xl md:text-2xl font-semibold max-w-xs leading-snug">
+                {project.title}
+              </h2>
+
+              <button
+                aria-label={`Explore ${project.title}`}
+                className="mt-6 w-10 h-10 border border-white flex items-center justify-center hover:bg-white hover:text-black transition rounded"
+              >
+                →
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
