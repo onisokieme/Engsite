@@ -1,5 +1,6 @@
 @import "tailwindcss";
 
+
 /* Full width and height for the root */
 html, body, #root {
   height: 100%;
