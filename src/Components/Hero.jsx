@@ -72,7 +72,7 @@ export default function Hero() {
       </div>
 
       {/* Bottom Category Strip */}
-      <div className="absolute bottom-6 left-6 md:left-12 flex flex-wrap gap-4 text-sm text-gray-500 z-20">
+      {/* <div className="absolute bottom-6 left-6 md:left-12 flex flex-wrap gap-4 text-sm text-gray-500 z-20">
         <span className="text-[#e63946] font-semibold cursor-pointer">
           Engineering
         </span>
@@ -85,7 +85,7 @@ export default function Hero() {
         <span className="hover:text-[#b71c1c] cursor-pointer">
           Procurement
         </span>
-      </div>
+      </div> */}
 
     </section>
   );

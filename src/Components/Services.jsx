@@ -1,61 +1,87 @@
-import React from "react";
+import React, { useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
 
 const SERVICES = [
   {
     id: "industrial",
     title: "Industrial Engineering",
-    image: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=1600",
+    video: "/industrial.mp4",
   },
   {
     id: "construction",
     title: "Construction Management",
-    image: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1600",
+    video: "/3992-176171691_medium.mp4",
   },
   {
     id: "mechanical",
     title: "Mechanical Systems",
-    image: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=1600",
+    video: "/12543-239934681.mp4",
   },
   {
     id: "energy",
     title: "Energy Solutions",
-    image: "https://images.unsplash.com/photo-1509395176047-4a66953fd231?w=1600",
+    video: "/16261-270577517_medium.mp4",
   },
 ];
 
 function ServiceCard({ service }) {
+  const videoRef = useRef(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    // Intersection Observer to autoplay on scroll (for mobile)
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            video.play();
+          } else {
+            video.pause();
+          }
+        });
+      },
+      { threshold: 0.5 } // 50% visible
+    );
+
+    observer.observe(video);
+
+    return () => {
+      observer.unobserve(video);
+    };
+  }, []);
+
   return (
-    <div className="group relative overflow-hidden shadow-md flex flex-col transition-transform duration-500 hover:-translate-y-2 hover:shadow-xl">
-      {/* Image */}
-      <div className="relative overflow-hidden">
-        <img
-          src={service.image}
-          alt={service.title}
-          loading="lazy"
-          className="w-full h-96 object-cover transition-transform duration-700 group-hover:scale-110"
+    <div className="relative group overflow-hidden">
+      {/* Dark black frame behind video */}
+      <div className="absolute top-2 left-2 w-full h-64 sm:h-72 bg-black"></div>
+
+      {/* Video on top */}
+      <div
+        className="relative h-64 sm:h-72"
+        onMouseEnter={() => videoRef.current?.play()}
+        onMouseLeave={() => videoRef.current?.pause()}
+      >
+        <video
+          ref={videoRef}
+          src={service.video}
+          muted
+          loop
+          playsInline
+          className="w-full h-full object-cover"
         />
 
-        {/* Hover Overlay */}
-        <div className="absolute inset-0 bg-[#1f3c88]/70 opacity-0 group-hover:opacity-100 transition duration-500 flex items-center justify-center">
-          <span className="text-white text-lg tracking-wide">
-            Explore Service
-          </span>
-        </div>
-      </div>
-
-      {/* Content */}
-      <div className="p-6 bg-white">
-        <h3 className="text-xl font-light text-[#1f3c88] mb-2">
+        {/* Simple text overlay */}
+        <div className="absolute bottom-3 left-3 text-white bg-black/50 px-2 py-1 text-sm font-medium rounded">
           {service.title}
-        </h3>
-
-        <Link
-          to={`/services/${service.id}`}
-          className="inline-block text-[#1f3c88] font-semibold border-b border-[#1f3c88] hover:text-red-600 hover:border-red-600 transition"
-        >
-          Learn more →
-        </Link>
+          <Link
+            to={`/services/${service.id}`}
+            className="ml-2 underline text-xs hover:text-red-500"
+          >
+            Learn more →
+          </Link>
+        </div>
       </div>
     </div>
   );
@@ -63,28 +89,18 @@ function ServiceCard({ service }) {
 
 export default function Services() {
   return (
-    <section
-      className="relative w-full bg-white py-32"
-      aria-labelledby="services-heading"
-    >
-      {/* Heading */}
-      <div className="max-w-7xl mx-auto px-6 text-center mb-20">
-        <h2
-          id="services-heading"
-          className="text-4xl font-light text-[#1f3c88] mb-6"
-        >
+    <section className="py-16 bg-white">
+      <div className="max-w-6xl mx-auto text-center mb-12 px-4">
+        <h2 className="text-4xl font-light text-[#e63946] mb-6">
           OUR SERVICES
         </h2>
-
-        <p className="text-lg text-gray-700 max-w-3xl mx-auto">
+        <p className="text-lg text-[#1A0000] max-w-2xl mx-auto">
           Delivering excellence in engineering, construction, and mechanical
-          services, we provide precision-driven solutions for efficiency,
-          performance, and long-term impact.
+          services with precision-driven solutions for long-term impact.
         </p>
       </div>
 
-      {/* Grid */}
-      <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="max-w-6xl mx-auto px-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {SERVICES.map((service) => (
           <ServiceCard key={service.id} service={service} />
         ))}

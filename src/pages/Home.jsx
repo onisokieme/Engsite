@@ -15,8 +15,8 @@ function Home() {
       <Aboutus />
       <Services />
       <Projects />
-      <Testimonials />
-      <Contacts />
+      {/* <Testimonials /> */}
+      {/* <Contacts /> */}
       <Footer />
     </div>
   )

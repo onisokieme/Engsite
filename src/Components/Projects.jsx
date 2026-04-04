@@ -1,73 +1,95 @@
-import React from "react";
+import { motion } from "framer-motion";
 
 export default function Projects() {
-  const projects = [
-    {
-      title: "IMAGINING SUSTAINABLE MOBILITY",
-      description: "Creating sustainable and smart urban transportation solutions.",
-      image:
-        "https://images.unsplash.com/photo-1581091215361-7b59815a3f84?w=1600",
-    },
-    {
-      title: "ACCELERATE THE ENERGY TRANSITION",
-      description: "Supporting the shift to renewable and clean energy systems.",
-      image:
-        "https://images.unsplash.com/photo-1503264116251-35a269479413?w=1600",
-    },
-    {
-      title: "SMART INFRASTRUCTURE SOLUTIONS",
-      description: "Designing intelligent infrastructure for modern cities.",
-      image:
-        "https://images.unsplash.com/photo-1581093455556-6c8a12e4ff11?w=1600",
-    },
-  ];
+  const fadeUp = {
+    initial: { opacity: 0, y: 40 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.8, ease: "easeInOut" },
+  };
 
   return (
-    <section className="w-full bg-[#E5F0F9] py-[6rem]">
-      {/* Section header */}
-      <div className="max-w-[1140px] mx-auto px-6 text-center mb-12">
-        <h2 className="text-[2.75rem] md:text-[3rem] font-bold text-[#1F497D] tracking-wide">
-          Our Projects
-        </h2>
-        <p className="mt-4 text-[#2C3E50] text-base md:text-lg leading-relaxed">
-          We actively contribute to transforming infrastructure, mobility, and energy systems worldwide. Here are some of our initiatives.
-        </p>
-      </div>
+    <section className="relative w-full bg-white overflow-hidden pt-20 lg:pt-0">
 
-      {/* Project panels */}
-      <div className="max-w-[1140px] mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-6">
-        {projects.map((project, idx) => (
-          <div
-            key={idx}
-            className="relative group cursor-pointer overflow-hidden rounded-lg shadow-lg transition-all duration-500 hover:scale-105"
-          >
-            {/* Background image */}
-            <div
-              className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
-              style={{ backgroundImage: `url(${project.image})` }}
-            ></div>
+      {/* TOP HERO-LIKE SECTION */}
+      <div className="flex flex-col lg:flex-row min-h-[75vh]">
+        {/* LEFT IMAGE PANEL */}
+        <div className="w-full lg:w-6/12 relative h-64 sm:h-96 lg:h-[75vh] order-1 lg:order-1">
+          <img
+            src="ricardo-gomez-angel-sYK-jN0sKBY-unsplash.jpg"
+            alt="Zettatone Innovation"
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/30 to-transparent"></div>
+          <div className="absolute top-1/2 right-0 w-[20px] h-[60px] bg-black translate-x-1/2 -translate-y-1/2"></div>
+        </div>
 
-            {/* Overlay */}
-            <div className="absolute inset-0 bg-black/40 group-hover:bg-black/25 transition-all"></div>
+        {/* RIGHT TEXT */}
+        <div className="w-full lg:w-6/12 flex flex-col justify-center z-10 order-2 lg:order-2">
+          <div className="max-w-7xl mx-auto px-6 sm:px-8 md:px-12 py-12 sm:py-16 md:py-20">
 
-            {/* Content */}
-            <div className="relative z-10 p-6 flex flex-col justify-end h-64">
-              <h3 className="text-xl md:text-2xl font-semibold text-white">
-                {project.title}
-              </h3>
-              <p className="mt-2 text-white/90 text-sm md:text-base">
-                {project.description}
-              </p>
+            <motion.h1
+              {...fadeUp}
+              className="text-[2.75rem] sm:text-[3rem] md:text-[3.5rem] font-light tracking-wide uppercase leading-tight text-[#e63946]"
+            >
+              WHY ZETTATONE
+            </motion.h1>
+
+            <motion.p
+              {...fadeUp}
+              className="mt-6 text-base sm:text-lg leading-relaxed text-[#1A0000] max-w-lg"
+            >
+              At Zettatone, innovation meets impact. Work on cutting-edge engineering projects, collaborate with brilliant minds, and push the boundaries of technology. Your ideas will shape solutions that matter.
+            </motion.p>
+
+            <motion.div
+              {...fadeUp}
+              className="mt-8 flex flex-col sm:flex-row gap-4 items-start sm:items-center"
+            >
               <button
-                aria-label={`Explore ${project.title}`}
-                className="mt-4 px-4 py-2 w-10 h-10 border border-white text-white flex items-center justify-center rounded hover:bg-white hover:text-black transition"
+                className="px-6 py-2 border border-[#7d1f1f] text-[#7d1f1f] font-light tracking-wide uppercase rounded-sm transition hover:bg-[#7d1f1f] hover:text-white"
+                aria-label="See Projects"
               >
-                →
+                See Projects
               </button>
-            </div>
+            </motion.div>
+
           </div>
-        ))}
+        </div>
       </div>
+
+      {/* TESTIMONIALS / SOCIAL PROOF SECTION */}
+<div className="max-w-7xl mx-auto mt-24 px-6 flex flex-col md:flex-row items-start gap-16">
+  <motion.h3
+    {...fadeUp}
+    className="md:w-1/2 text-[2.75rem] sm:text-[3rem] font-light tracking-wide uppercase leading-tight text-[#e63946]"
+  >
+    SEE WHAT PEOPLE ARE SAYING
+  </motion.h3>
+  <div className="md:w-1/2 flex flex-col">
+    <motion.p
+      {...fadeUp}
+      className="max-w-lg text-[#1A0000] text-base sm:text-lg leading-relaxed mb-6"
+    >
+      From engineers to innovators, people are talking about the impact Zettatone is making. Our teams turn bold ideas into real-world solutions that inspire, challenge, and transform.
+    </motion.p>
+
+    <motion.p
+      {...fadeUp}
+      className="max-w-lg text-[#1A0000] text-base sm:text-lg leading-relaxed mb-6"
+    >
+      Hear from our collaborators, partners, and clients who have experienced firsthand the creativity, expertise, and drive that define Zettatone.
+    </motion.p>
+
+    {/* Button */}
+    <motion.button
+      {...fadeUp}
+      className="px-6 py-2 border border-[#7d1f1f] text-[#7d1f1f] font-light tracking-wide uppercase rounded-sm transition hover:bg-[#7d1f1f] hover:text-white w-max"
+      aria-label="Read Testimonials"
+    >
+      Read Testimonials
+    </motion.button>
+  </div>
+</div>
     </section>
   );
 }

@@ -2,17 +2,17 @@ import React from "react";
 
 export default function Projects() {
   const projects = [
-    {
-      title: "IMAGINING SUSTAINABLE MOBILITY",
-      image:
-        "https://images.unsplash.com/photo-1581091215361-7b59815a3f84?w=1600",
-    },
-    {
-      title: "ACCELERATE THE ENERGY TRANSITION",
-      image:
-        "https://images.unsplash.com/photo-1503264116251-35a269479413?w=1600",
-    },
-  ];
+  {
+    title: "IMAGINING SUSTAINABLE MOBILITY",
+    image:
+      "/mads-eneqvist-J9jYy9S1zAk-unsplash.jpg",
+  },
+  {
+    title: "ACCELERATE THE ENERGY TRANSITION",
+    image:
+      "/energyphoto.jpg",
+  },
+];
 
   return (
     <section className="w-full bg-[#f9e5e5] min-h-screen">
@@ -24,9 +24,9 @@ export default function Projects() {
         </h2>
 
         {/* Right side text + button */}
-        <div className="mt-8 md:mt-0 md:w-1/2 text-[#2c3e50] text-base leading-relaxed">
+        <div className="mt-8 md:mt-0 md:w-1/2 text-[#1A0000] text-base leading-relaxed">
           <p>
-            With our 294,000 employees, spread across more than 120 countries, we
+            With our 5,000 employees, spread across more than 43 countries, we
             actively contribute to the transformation of citizens' living
             environment, infrastructure and mobility.
           </p>
